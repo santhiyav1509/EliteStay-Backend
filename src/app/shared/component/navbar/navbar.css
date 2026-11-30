@@ -1,0 +1,114 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.sidebar {
+  width: 210px;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1rem 0;
+  background: linear-gradient(180deg, #0d0a07, #080605);
+  border-right: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  margin-top: 2.2rem;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .7rem .9rem;
+  border-radius: 9px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: .86rem;
+  font-weight: 500;
+  transition: background .2s;
+}
+
+nav a i {
+  width: 18px;
+  text-align: center;
+  color: var(--gold-2);
+}
+
+nav a:hover {
+  background: rgba(212, 175, 55, .1);
+}
+
+nav a.active {
+  background: var(--gold-grad);
+  color: #1a1306;
+}
+
+nav a.active i {
+  color: #1a1306;
+}
+
+.foot {
+  margin-top: auto;
+  position: relative;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.foot p {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--gold-2);
+  font-size: 1.3rem;
+  line-height: 1.1;
+  margin: 0 0 .8rem;
+}
+
+.skyline {
+  position: absolute;
+  left: -1rem;
+  right: -1rem;
+  bottom: 0;
+  height: 140px;
+  background: linear-gradient(180deg, #080605 0%, rgba(8, 6, 5, .1) 60%, rgba(8, 6, 5, .5) 100%), url('/lux.png') center bottom / cover;
+  opacity: .8;
+}
+
+@media (max-width: 860px) {
+  :host {
+    width: 100%;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    padding: .8rem 1rem;
+    gap: 1rem;
+    overflow-x: auto;
+  }
+
+  nav {
+    flex-direction: row;
+    margin: 0;
+  }
+
+  nav a {
+    white-space: nowrap;
+  }
+
+  .foot {
+    display: none;
+  }
+}

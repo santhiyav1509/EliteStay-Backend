@@ -1,0 +1,79 @@
+.panel {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 1.4rem;
+    padding: 1.4rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+}
+
+.left {
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .02);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.block {
+    margin-top: 1rem;
+}
+
+.block.btn-gold {
+    margin-top: 1.4rem;
+}
+
+.right {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .02);
+    align-self: start;
+}
+
+.photo {
+    height: 170px;
+    background: url('/lux.png') center / cover;
+}
+
+.feat {
+    padding: 1rem 1.1rem 1.2rem;
+}
+
+.feat h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: .9rem;
+    margin-bottom: .7rem;
+}
+
+.feat p {
+    margin: .5rem 0;
+    font-size: .82rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.feat i {
+    color: var(--gold);
+}
+
+@media (max-width: 960px) {
+    .panel {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .row {
+        grid-template-columns: 1fr;
+    }
+}

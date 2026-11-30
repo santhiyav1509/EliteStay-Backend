@@ -1,0 +1,132 @@
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.2rem;
+    min-height: 200px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+}
+
+.scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .86rem;
+    min-width: 720px;
+}
+
+th {
+    text-align: left;
+    padding: .9rem 1rem;
+    color: var(--gold-2);
+    font-weight: 600;
+    font-size: .82rem;
+    background: rgba(255, 255, 255, .04);
+    border-bottom: 1px solid var(--line);
+}
+
+td {
+    padding: .85rem 1rem;
+    border-bottom: 1px solid rgba(212, 175, 55, .14);
+}
+
+tbody tr:hover {
+    background: rgba(212, 175, 55, .06);
+}
+
+th:last-child,
+td.actions {
+    text-align: center;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.act {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .38rem .8rem;
+    margin: 0 .2rem;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: .76rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    transition: filter .15s, transform .15s;
+}
+
+.act:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+.act.edit {
+    background: linear-gradient(135deg, #f0b43c, #d98b0c);
+    color: #1a1306;
+}
+
+.act.del {
+    background: linear-gradient(135deg, #e5483d, #b81f15);
+}
+
+.pager {
+    display: flex;
+    justify-content: flex-end;
+    gap: .4rem;
+    margin-top: 1rem;
+}
+
+.pager button {
+    min-width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: .82rem;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid var(--line);
+    color: var(--text);
+}
+
+.pager button:hover:not(:disabled) {
+    background: rgba(212, 175, 55, .18);
+}
+
+.pager button.on {
+    background: var(--gold-grad);
+    color: #1a1306;
+    font-weight: 600;
+    border-color: transparent;
+}
+
+.pager button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .8rem;
+    padding: 3rem 1rem;
+    color: var(--muted);
+}
+
+.state i {
+    font-size: 2.8rem;
+    color: var(--gold);
+}
+
+.add {
+    width: auto;
+    padding: 0 1.6rem;
+    text-decoration: none;
+}

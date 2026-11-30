@@ -1,0 +1,41 @@
+.logo {
+  text-align: center;
+  line-height: 1;
+}
+
+svg {
+  width: 58px;
+  display: block;
+  margin: 0 auto 4px;
+  filter: drop-shadow(0 2px 6px rgba(212, 175, 55, .35));
+}
+
+.name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #f7dc8f, #d4a63a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sub {
+  font-size: .55rem;
+  letter-spacing: .32em;
+  color: #e8d6a4;
+  margin-top: 6px;
+}
+
+.big svg {
+  width: 110px;
+}
+
+.big .name {
+  font-size: 3.4rem;
+}
+
+.big .sub {
+  font-size: .8rem;
+  margin-top: 12px;
+}

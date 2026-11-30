@@ -1,0 +1,72 @@
+<div class="panel">
+  <form class="left" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="row">
+      <div>
+        <label class="form-label">Guest Name <span class="req">*</span></label>
+        <input class="form-control" [class.invalid]="invalid('guestName')" formControlName="guestName" placeholder="Enter guest name" />
+        @if (invalid('guestName')) { <small class="err">Minimum 3 characters</small> }
+      </div>
+      <div>
+        <label class="form-label">Room Type <span class="req">*</span></label>
+        <select class="form-control" [class.invalid]="invalid('roomType')" formControlName="roomType">
+          <option value="">Select Room Type</option>
+          @for (r of roomTypes; track r) { <option [value]="r">{{ r }}</option> }
+        </select>
+        @if (invalid('roomType')) { <small class="err">Select a room type</small> }
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label class="form-label">Check In Date <span class="req">*</span></label>
+        <div class="input-group" [class.invalid]="invalid('checkIn')">
+          <i class="fa-regular fa-calendar"></i>
+          <input type="date" formControlName="checkIn" [attr.min]="isEdit() ? null : today" />
+        </div>
+        @if (invalid('checkIn')) { <small class="err">Select check-in date</small> }
+      </div>
+      <div>
+        <label class="form-label">Check Out Date <span class="req">*</span></label>
+        <div class="input-group" [class.invalid]="invalid('checkOut') || (form.hasError('dateRange') && form.get('checkOut')?.touched)">
+          <i class="fa-regular fa-calendar"></i>
+          <input type="date" formControlName="checkOut" [attr.min]="checkOutMin" />
+        </div>
+        @if (form.hasError('dateRange') && form.get('checkOut')?.touched) {
+          <small class="err">Check-out must be after check-in</small>
+        } @else if (invalid('checkOut')) {
+          <small class="err">Select check-out date</small>
+        }
+      </div>
+    </div>
+
+    @if (isEdit()) {
+      <div class="block">
+        <label class="form-label">Status</label>
+        <select class="form-control" formControlName="status">
+          @for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }
+        </select>
+      </div>
+    }
+
+    <div class="block">
+      <label class="form-label">Special Request</label>
+      <textarea class="form-control" formControlName="specialRequest" rows="3" maxlength="500" placeholder="Any special request..."></textarea>
+    </div>
+
+    <button class="btn-gold block" type="submit" [disabled]="saving()">
+      @if (saving()) { <span class="spinner"></span> } @else {
+        <i class="fa-solid fa-calendar-check"></i> {{ isEdit() ? 'Update Booking' : 'Book Now' }}
+      }
+    </button>
+  </form>
+
+  <aside class="right">
+    <div class="photo"></div>
+    <div class="feat">
+      <h4>Room Features</h4>
+      @for (f of features; track f) {
+        <p><i class="fa-solid fa-circle-check"></i> {{ f }}</p>
+      }
+    </div>
+  </aside>
+</div>

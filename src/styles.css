@@ -1,1 +1,371 @@
 /* You can add global styles to this file, and also import other style files */
+/* @import 'ngx-toastr/toastr.css'; */
+@import 'ngx-toastr/toastr';
+body {
+  background: url('/lux.png') center / cover fixed no-repeat, #050403;
+}
+:root {
+    --gold: #d4af37;
+    --gold-2: #f3d98b;
+    --gold-3: #b8862b;
+    --gold-grad: linear-gradient(135deg, #f7dc8f 0%, #d4a63a 55%, #b8862b 100%);
+    --bg: #080605;
+    --panel: rgba(16, 12, 9, 0.88);
+    --panel-2: rgba(255, 255, 255, 0.045);
+    --line: rgba(212, 175, 55, 0.38);
+    --text: #f6ecd6;
+    --muted: #b3a384;
+    --danger: #e0443a;
+    --ok: #1f9d55;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+    font-weight: 600;
+}
+
+a {
+    color: var(--gold-2);
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold-3);
+    border-radius: 8px;
+}
+
+/* ---------- inputs ---------- */
+.form-label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 500;
+    margin-bottom: .4rem;
+    color: var(--text);
+}
+
+.form-label .req {
+    color: var(--gold);
+}
+
+.input-group,
+.form-control {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    width: 100%;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(212, 175, 55, .28);
+    border-radius: 10px;
+    padding: 0 .9rem;
+    color: var(--text);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.input-group {
+    height: 46px;
+}
+
+.input-group i {
+    color: var(--gold);
+    width: 18px;
+    text-align: center;
+}
+
+.input-group input,
+.input-group select {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--text);
+    font: inherit;
+    font-size: .88rem;
+    height: 100%;
+}
+
+.form-control {
+    padding: .7rem .9rem;
+    font: inherit;
+    font-size: .88rem;
+    outline: 0;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 84px;
+    display: block;
+}
+
+select.form-control,
+.input-group select {
+    cursor: pointer;
+}
+
+select option {
+    background: #15110c;
+    color: var(--text);
+}
+
+.input-group:focus-within,
+.form-control:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, .15);
+}
+
+.input-group.invalid,
+.form-control.invalid {
+    border-color: var(--danger);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8f826a;
+}
+
+input[type='date'] {
+    color-scheme: dark;
+}
+
+.err {
+    display: block;
+    color: #ff8f86;
+    font-size: .72rem;
+    margin: .3rem 0 0 .2rem;
+}
+
+/* ---------- buttons ---------- */
+.btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    width: 100%;
+    height: 46px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    background: var(--gold-grad);
+    color: #1a1306;
+    font: inherit;
+    font-weight: 600;
+    font-size: .95rem;
+    box-shadow: 0 6px 18px rgba(212, 175, 55, .25);
+    transition: transform .15s, filter .15s;
+}
+
+.btn-gold:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.btn-gold:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    height: 44px;
+    padding: 0 1.4rem;
+    border-radius: 10px;
+    cursor: pointer;
+    background: rgba(0, 0, 0, .35);
+    border: 1px solid var(--gold);
+    color: var(--gold-2);
+    font: inherit;
+    font-weight: 500;
+    transition: background .2s;
+}
+
+.btn-outline:hover {
+    background: rgba(212, 175, 55, .15);
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, .25);
+    border-top-color: #1a1306;
+    animation: spin .7s linear infinite;
+}
+
+.spinner.light {
+    border-color: rgba(212, 175, 55, .25);
+    border-top-color: var(--gold);
+    width: 34px;
+    height: 34px;
+    border-width: 3px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- status badges ---------- */
+.badge {
+    display: inline-block;
+    padding: .22rem .8rem;
+    border-radius: 6px;
+    font-size: .74rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.badge.confirmed,
+.badge.booked {
+    background: var(--ok);
+}
+
+.badge.pending {
+    background: #e08a00;
+}
+
+.badge.cancelled,
+.badge.deleted {
+    background: #d62828;
+}
+
+.badge.updated {
+    background: #2f6fd6;
+}
+
+.badge.login {
+    background: #8a3fd1;
+}
+
+.badge.profile {
+    background: var(--gold-3);
+}
+
+/* ---------- ngx-toastr theme ---------- */
+#toast-container>div.ngx-toastr {
+    background-color: #17120d;
+    background-image: none;
+    border: 1px solid var(--gold);
+    border-left-width: 5px;
+    color: var(--text);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+    border-radius: 10px;
+    opacity: 1;
+    padding: 15px 15px 15px 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: .88rem;
+}
+
+#toast-container>.toast-success {
+    border-left-color: #2ecc71;
+}
+
+#toast-container>.toast-error {
+    border-left-color: #ff5a4f;
+}
+
+#toast-container>.toast-warning {
+    border-left-color: #f5a623;
+}
+
+#toast-container>.toast-info {
+    border-left-color: var(--gold);
+}
+
+.toast-progress {
+    background: var(--gold) !important;
+}
+
+.toast-close-button {
+    color: var(--gold-2);
+    text-shadow: none;
+}
+
+/* ---------- SweetAlert2 centre confirm popup ---------- */
+.swal2-container {
+    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, .65) !important;
+}
+
+.es-swal {
+    background: #14100b !important;
+    border: 1px solid var(--gold);
+    border-radius: 18px !important;
+    color: var(--text) !important;
+    font-family: 'Poppins', sans-serif !important;
+    padding: 1.8rem 1.5rem !important;
+    box-shadow: 0 0 40px rgba(212, 175, 55, .22);
+}
+
+.es-swal .swal2-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-2);
+    font-size: 1.6rem;
+}
+
+.es-swal .swal2-html-container {
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+.es-confirm,
+.es-cancel {
+    border: 0;
+    border-radius: 10px;
+    padding: .7rem 1.6rem;
+    margin: 0 .4rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.es-confirm {
+    background: linear-gradient(135deg, #ff6b5f, #c4281c);
+    color: #fff;
+}
+
+.es-cancel {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-2);
+}
+
+.es-confirm:hover {
+    filter: brightness(1.1);
+}
+
+.es-cancel:hover {
+    background: rgba(212, 175, 55, .15);
+}

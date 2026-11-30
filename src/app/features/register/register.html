@@ -1,0 +1,76 @@
+<div class="page">
+  <div class="card">
+    <app-logo />
+
+    @if (sentTo(); as email) {
+      <div class="sent">
+        <i class="fa-solid fa-envelope-circle-check"></i>
+        <h2>Check your inbox</h2>
+        <p>We sent a verification link to <b>{{ email }}</b>.<br />Click it to activate your account, then login.</p>
+        <button class="btn-gold" (click)="goLogin()">Go to Login</button>
+        <p class="small">Didn't get it? <a href="javascript:void(0)" (click)="resend()">Resend email</a></p>
+      </div>
+    } @else {
+      <h2 class="title">Create Account</h2>
+      <p class="subtitle">Register to start booking luxury stays</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="grid">
+          <div>
+            <label class="form-label">Full Name <span class="req">*</span></label>
+            <div class="input-group" [class.invalid]="invalid('fullName')"><i class="fa-solid fa-user"></i>
+              <input formControlName="fullName" placeholder="Your full name" /></div>
+            @if (invalid('fullName')) { <small class="err">Minimum 3 characters</small> }
+          </div>
+
+          <div>
+            <label class="form-label">Email <span class="req">*</span></label>
+            <div class="input-group" [class.invalid]="invalid('email')"><i class="fa-solid fa-envelope"></i>
+              <input type="email" formControlName="email" placeholder="you@gmail.com" /></div>
+            @if (invalid('email')) { <small class="err">Enter a valid email</small> }
+          </div>
+
+          <div>
+            <label class="form-label">Phone <span class="req">*</span></label>
+            <div class="input-group" [class.invalid]="invalid('phone')"><i class="fa-solid fa-phone"></i>
+              <input formControlName="phone" placeholder="+91 98765 43210" /></div>
+            @if (invalid('phone')) { <small class="err">Enter a valid phone number</small> }
+          </div>
+
+          <div>
+            <label class="form-label">Date of Birth</label>
+            <div class="input-group"><i class="fa-regular fa-calendar"></i>
+              <input type="date" formControlName="dateOfBirth" /></div>
+          </div>
+
+          <div class="full">
+            <label class="form-label">Location</label>
+            <div class="input-group"><i class="fa-solid fa-location-dot"></i>
+              <input formControlName="location" placeholder="City, State" /></div>
+          </div>
+
+          <div>
+            <label class="form-label">Password <span class="req">*</span></label>
+            <div class="input-group" [class.invalid]="invalid('password')"><i class="fa-solid fa-lock"></i>
+              <input [type]="showPwd() ? 'text' : 'password'" formControlName="password" placeholder="Min 6 characters" />
+              <i class="fa-regular eye" [class.fa-eye]="!showPwd()" [class.fa-eye-slash]="showPwd()" (click)="showPwd.set(!showPwd())"></i></div>
+            @if (invalid('password')) { <small class="err">Minimum 6 characters</small> }
+          </div>
+
+          <div>
+            <label class="form-label">Confirm Password <span class="req">*</span></label>
+            <div class="input-group" [class.invalid]="form.hasError('mismatch') && form.get('confirm')?.touched"><i class="fa-solid fa-lock"></i>
+              <input [type]="showPwd() ? 'text' : 'password'" formControlName="confirm" placeholder="Re-enter password" /></div>
+            @if (form.hasError('mismatch') && form.get('confirm')?.touched) { <small class="err">Passwords do not match</small> }
+          </div>
+        </div>
+
+        <button class="btn-gold submit" type="submit" [disabled]="loading()">
+          @if (loading()) { <span class="spinner"></span> } @else { <i class="fa-solid fa-user-plus"></i> Register }
+        </button>
+      </form>
+
+      <p class="small">Already have an account? <a routerLink="/login">Login here</a></p>
+    }
+  </div>
+</div>

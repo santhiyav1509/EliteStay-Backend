@@ -1,0 +1,291 @@
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.4rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+}
+
+/* ---- left ---- */
+.side {
+  text-align: center;
+}
+
+.photo-wrap {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  margin: .6rem auto 1rem;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--gold);
+  box-shadow: 0 0 25px rgba(212, 175, 55, .35);
+}
+
+.ph {
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 3.4rem;
+  background: #1a140c;
+  color: var(--gold-2);
+}
+
+.cam {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #2a2218;
+  border: 2px solid var(--gold);
+  color: var(--text);
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.cam:hover {
+  background: var(--gold-3);
+}
+
+.side h2 {
+  color: var(--gold-2);
+  font-size: 1.6rem;
+}
+
+.member {
+  font-size: .82rem;
+  color: var(--gold);
+}
+
+.sep {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: .8rem 0;
+  font-size: .55rem;
+  color: var(--gold);
+}
+
+.sep::before,
+.sep::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.side ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.3rem;
+  text-align: left;
+}
+
+.side li {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .55rem .3rem;
+  font-size: .86rem;
+  word-break: break-all;
+}
+
+.side li i {
+  width: 20px;
+  text-align: center;
+  color: var(--gold-2);
+}
+
+.side .btn-outline {
+  width: 100%;
+}
+
+/* ---- right ---- */
+.head {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-bottom: 1.1rem;
+}
+
+.head>i {
+  font-size: 1.4rem;
+  color: var(--gold-2);
+}
+
+.head h3 {
+  font-size: 1.2rem;
+  color: var(--gold-2);
+}
+
+.all {
+  margin-left: auto;
+  font-size: .82rem;
+  color: var(--gold-2);
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .9rem;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .9rem 1rem;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(212, 175, 55, .25);
+  border-radius: 12px;
+}
+
+.cell>i {
+  font-size: 1.3rem;
+  color: var(--gold-2);
+  width: 28px;
+  text-align: center;
+}
+
+.val {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.val span {
+  font-size: .74rem;
+  color: var(--muted);
+}
+
+.val b {
+  font-size: .95rem;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.lock {
+  font-size: .65rem;
+  margin-left: .3rem;
+  color: var(--gold);
+}
+
+.val input {
+  background: rgba(0, 0, 0, .35);
+  border: 1px solid rgba(212, 175, 55, .45);
+  border-radius: 8px;
+  padding: .45rem .6rem;
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+  outline: 0;
+  width: 100%;
+  color-scheme: dark;
+}
+
+.val input:focus {
+  border-color: var(--gold);
+}
+
+.val input.invalid {
+  border-color: var(--danger);
+}
+
+.btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: .8rem;
+  margin-top: 1.2rem;
+}
+
+.save {
+  width: auto;
+  padding: 0 1.8rem;
+}
+
+.act {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .7rem .9rem;
+  border-bottom: 1px solid rgba(212, 175, 55, .14);
+  font-size: .86rem;
+}
+
+.act:last-child {
+  border-bottom: 0;
+}
+
+.act>i {
+  color: var(--gold-2);
+  width: 20px;
+  text-align: center;
+}
+
+.txt {
+  flex: 1;
+}
+
+.when {
+  color: var(--muted);
+  font-size: .8rem;
+  margin-right: 1rem;
+}
+
+.act .badge {
+  min-width: 86px;
+  text-align: center;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  margin: 1rem 0 0;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: 4rem;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .when {
+    display: none;
+  }
+}

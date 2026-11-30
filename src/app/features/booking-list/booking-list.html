@@ -1,0 +1,45 @@
+<div class="panel">
+  @if (loading()) {
+    <div class="state"><span class="spinner light"></span><p>Loading bookings...</p></div>
+  } @else if (bookings().length === 0) {
+    <div class="state">
+      <i class="fa-regular fa-calendar-xmark"></i>
+      <p>No bookings yet</p>
+      <a routerLink="/add-booking" class="btn-gold add">Book your first room</a>
+    </div>
+  } @else {
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Guest Name</th><th>Room Type</th><th>Check In</th><th>Check Out</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (b of paged(); track b.id; let i = $index) {
+            <tr>
+              <td>{{ rowNo(i) }}</td>
+              <td>{{ b.guestName }}</td>
+              <td>{{ b.roomType }}</td>
+              <td>{{ b.checkIn | date: 'dd-MM-yyyy' }}</td>
+              <td>{{ b.checkOut | date: 'dd-MM-yyyy' }}</td>
+              <td><span class="badge" [class]="'badge ' + (b.status ?? '').toLowerCase()">{{ b.status }}</span></td>
+              <td class="actions">
+                <button class="act edit" (click)="edit(b)"><i class="fa-solid fa-pen"></i> Edit</button>
+                <button class="act del" (click)="remove(b)"><i class="fa-solid fa-trash"></i> Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pager">
+      <button (click)="go(page() - 1)" [disabled]="page() === 1"><i class="fa-solid fa-chevron-left"></i></button>
+      @for (p of pages(); track p) {
+        <button [class.on]="p === page()" (click)="go(p)">{{ p }}</button>
+      }
+      <button (click)="go(page() + 1)" [disabled]="page() === totalPages()"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  }
+</div>

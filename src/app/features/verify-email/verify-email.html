@@ -1,0 +1,28 @@
+<div class="page">
+  <div class="card">
+    <app-logo />
+
+    @switch (state()) {
+      @case ('loading') {
+        <div class="body"><span class="spinner light"></span><p>Verifying your email...</p></div>
+      }
+      @case ('success') {
+        <div class="body">
+          <i class="fa-solid fa-circle-check ok"></i>
+          <h2>Email Verified</h2>
+          <p>{{ message() }}</p>
+          <a routerLink="/login" class="btn-gold link">Go to Login</a>
+        </div>
+      }
+      @case ('error') {
+        <div class="body">
+          <i class="fa-solid fa-circle-xmark bad"></i>
+          <h2>Verification Failed</h2>
+          <p>{{ message() }}</p>
+          <button class="btn-gold" (click)="resend()">Resend verification email</button>
+          <a routerLink="/login" class="back">Back to Login</a>
+        </div>
+      }
+    }
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<aside class="sidebar">
+  <app-logo />
+
+  <nav>
+    <a routerLink="/rooms" routerLinkActive="active"><i class="fa-solid fa-hotel"></i> Room List</a>
+    <a routerLink="/add-booking" routerLinkActive="active"><i class="fa-solid fa-calendar-plus"></i> Add Booking</a>
+    <a routerLink="/profile" routerLinkActive="active"><i class="fa-solid fa-user"></i> My Profile</a>
+    <a href="javascript:void(0)" (click)="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </nav>
+
+  <div class="foot">
+    <p class="script">Good Stays<br />Good Mood...</p>
+    <div class="skyline"></div>
+  </div>
+</aside>
